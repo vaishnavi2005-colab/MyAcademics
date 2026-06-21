@@ -1,0 +1,169 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background-color:#abc4d4;
+    font-family:Arial, Helvetica, sans-serif;
+    padding-bottom:30px;
+}
+
+.header{
+    position:relative;
+    height:120px;
+    background-color:#89A3B2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+}
+
+.imagecontainer{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.imagecontainer img{
+    height:100px;
+    width:auto;
+}
+
+h1{
+    width:80%;
+    max-width:900px;
+    text-align:center;
+    font-size:40px;
+    color:navy;
+    background-color:#F2F4D1;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* CONTACTS TABLE */
+
+.my_contacts{
+    width:90%;
+    max-width:1100px;
+    margin:25px auto;
+    padding:25px;
+    background-color:#dbe6ec;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    color:darkblue;
+    margin-bottom:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background-color:#260eb1;
+    color:white;
+}
+
+td{
+    background-color:#f9f9f9;
+}
+
+/* CONTACT FORM */
+
+.contact_form{
+    width:90%;
+    max-width:700px;
+    margin:25px auto;
+    padding:25px;
+    background-color:#dbe6ec;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+label{
+    font-size:18px;
+    font-weight:550;
+    color:#220833;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    text-align:center;
+    font-size:15px;
+}
+
+/* BUTTONS */
+
+button{
+    background-color:#0e0585;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    font-size:16px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    background-color:#17167a;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .header{
+        height:auto;
+        flex-direction:column;
+        padding-top:120px;
+    }
+
+    .imagecontainer{
+        top:10px;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+    h1{
+        width:100%;
+        font-size:28px;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    .my_contacts,
+    .contact_form{
+        width:95%;
+    }
+}

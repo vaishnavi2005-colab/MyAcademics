@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/static/CSS/interface4.css">
+
+    <script>
+        function deleteTask(button, taskName) {
+            if (!confirm("Are you sure you want to delete this task?")) return;
+
+            fetch('/delete_task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ task_name: taskName })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    button.parentElement.remove();
+                } else {
+                    alert(data.error);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function addTask(event) {
+            event.preventDefault();
+
+            let taskName = document.getElementById("task_name").value;
+            let dueDate = document.getElementById("due_date").value;
+
+            if (!taskName || !dueDate) {
+                alert("Please enter task name and due date.");
+                return;
+            }
+
+            fetch('/add_task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ task_name: taskName, due_date: dueDate })
+            })
+            .then(() => window.location.reload())
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+
+</head>
+<body>
+    <div class="header">
+        <div class="imagecontainer"><img src="/static/images/logo.jpg" alt="Logo" height="100px"></div>
+        <h1>Welcome to MyAcademics</h1>
+    </div>
+
+    {% if reminders %}
+    <div class="reminder-box">
+        <h2>Upcoming Task Reminders</h2>
+        <ul>
+            {% for reminder in reminders %}
+            <li>
+                <strong>{{ reminder.task_name }}</strong> is due in {{ reminder.days_left }} day{{ 's' if reminder.days_left > 1 else '' }} ({{ reminder.due_date }})
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="container">
+        <h2>Your Tasks</h2>
+        <ol id="taskList">
+            {% for task in tasks %}
+            <li>
+                {{ task.task_name }} - Due: {{ task.due_date }}
+                <button onclick="deleteTask(this, '{{ task.task_name }}')">Delete</button>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <div class="tasks">
+        <h2>Add New Task</h2>
+        <form onsubmit="addTask(event)">
+            <label for="task_name">Task Name:</label>
+            <input type="text" name="task_name" id="task_name" placeholder="Enter task" required>
+            <label for="due_date">Due Date:</label>
+            <input type="date" name="due_date" id="due_date" required>
+            <button type="submit">Add Task</button>
+        </form>
+    </div>
+    
+</body>
+</html>

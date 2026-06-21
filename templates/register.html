@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="/static/CSS/index.css">
+</head>
+<body>
+    <div class="container">
+        <div class="box1"></div>
+        <div class="box2">
+            <div class="imagecontainer">
+            <img src="logo.jpg" alt="" height="100px">
+        </div>
+        <form action="/register" method="POST">
+            <h1>Welcome to MyAcademics</h1>
+            <h2>Register Here!</h2>
+
+            <label for="username">Username</label><br>
+            <input type="text" placeholder="Enter your username" name="username" id="username" required><br><br>
+
+            <label for="password">Password</label><br>
+            <input type="password" placeholder="Enter your password" name="password" id="password" required><br><br><br>
+
+            <button type="submit">Register</button><br><br>
+            <a href="{{ url_for('login') }}" class="btn-link">Already have an account? Login</a>
+        </form>
+        </div>
+    </div>
+</body>
+</html>

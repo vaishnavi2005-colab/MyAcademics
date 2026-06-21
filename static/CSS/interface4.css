@@ -1,0 +1,166 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background-color:#abc4d4;
+    font-family:Arial, sans-serif;
+    padding-bottom:30px;
+}
+
+/* HEADER */
+
+.header{
+    position:relative;
+    height:120px;
+    background-color:#89A3B2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+}
+
+.imagecontainer{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.imagecontainer img{
+    height:100px;
+}
+
+h1{
+    width:80%;
+    max-width:900px;
+    text-align:center;
+    font-size:40px;
+    color:navy;
+    background-color:#F2F4D1;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* MAIN BOXES */
+
+.container,
+.tasks,
+.reminder-box{
+    width:90%;
+    max-width:900px;
+    margin:25px auto;
+    padding:25px;
+    background-color:#dbe6ec;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:darkblue;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* TASK LIST */
+
+ol,
+ul{
+    padding-left:20px;
+}
+
+li{
+    background:#fff;
+    padding:12px;
+    margin:10px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+
+/* FORM */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+label{
+    font-weight:bold;
+    color:#333;
+}
+
+input{
+    padding:10px;
+    text-align:center;
+    width:100%;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+/* BUTTONS */
+
+button{
+    background-color:#220833;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    font-size:16px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    background-color:#218838;
+}
+
+/* DELETE BUTTON */
+
+.delete-button{
+    background-color:#d9534f;
+    padding:8px 15px;
+    font-size:14px;
+    border-radius:5px;
+    width:auto;
+    height:auto;
+}
+
+.delete-button:hover{
+    background-color:#c9302c;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .header{
+        height:auto;
+        flex-direction:column;
+        padding-top:120px;
+    }
+
+    .imagecontainer{
+        top:10px;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+    h1{
+        width:100%;
+        font-size:28px;
+    }
+
+    li{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+}

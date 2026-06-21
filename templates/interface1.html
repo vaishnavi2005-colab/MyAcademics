@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAcademics</title>
+    <link rel="stylesheet" href="/static/CSS/interface1.css"> 
+</head>
+<body>
+    <div class="header">
+        <div class="imagecontainer"><img src="/static/images/logo.jpg" alt="" height="100px"></div>
+        <h1>Welcome to MyAcademics</h1>
+    </div>
+    <div class="buttoncontainer" id="butttoncontain">
+        <div class="button" id="b1"><a href="{{url_for('interface3')}}"><button>Go to current semester</button></a></div>
+        <div class="button" id="b2"><a href="{{url_for('interface6')}}"><button>Go to previous semesters</button></a></div>
+        <div class="button" id="b3"><a href="{{url_for('interface2')}}"><button>Create new semester</button></a></div>
+        <div class="button" id="b4"><a href="{{url_for('interface4')}}"><button>To Do List</button></a></div>
+        <div class="button" id="b5"><a href="{{url_for('interface5')}}"><button>Important Contacts</button></a></div>
+    </div>
+</body>
+</html>

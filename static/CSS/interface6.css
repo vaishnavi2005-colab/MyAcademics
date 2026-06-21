@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background-color:#abc4d4;
+    font-family:Arial, Helvetica, sans-serif;
+    padding-bottom:30px;
+}
+
+.header{
+    position:relative;
+    height:120px;
+    background-color:#89A3B2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px;
+}
+
+.imagecontainer{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.imagecontainer img{
+    height:100px;
+    width:auto;
+}
+
+h1{
+    width:80%;
+    max-width:900px;
+    text-align:center;
+    padding:20px;
+    font-size:40px;
+    color:navy;
+    background-color:#F2F4D1;
+    border-radius:10px;
+}
+
+/* MAIN CONTAINER */
+
+.my_previous_semesters{
+    width:90%;
+    max-width:1100px;
+    margin:25px auto;
+    padding:25px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#333;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+h3{
+    text-align:center;
+    color:#260eb1;
+    margin:20px 0 10px;
+}
+
+/* FORM */
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+label{
+    font-size:18px;
+    font-weight:550;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    text-align:center;
+    font-size:15px;
+}
+
+button{
+    background-color:#260eb1;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background-color:#0056b3;
+}
+
+/* TABLES */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background-color:#260eb1;
+    color:white;
+}
+
+td{
+    background-color:#f9f9f9;
+}
+
+a{
+    color:#260eb1;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .header{
+        height:auto;
+        flex-direction:column;
+        padding-top:120px;
+    }
+
+    .imagecontainer{
+        top:10px;
+        left:50%;
+        transform:translateX(-50%);
+    }
+
+    h1{
+        width:100%;
+        font-size:28px;
+    }
+
+    .my_previous_semesters{
+        width:95%;
+        padding:20px;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+}

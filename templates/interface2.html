@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Semester</title>
+    <link rel='stylesheet' href='/static/CSS/interface2.css'>
+</head>
+<body>
+    <div class="header">
+        <div class="imagecontainer"><img src="/static/images/logo.jpg" alt="" height="100px"></div>
+        <h1>Welcome to MyAcademics</h1>
+    </div>
+<h2>Create new semester</h2>
+<div class="container">
+    <form method="POST">
+        <label for="Semester">Select your semester</label><br><br>
+        <select name="semester_no" id="">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+        </select><br><br>
+        <label for="Subject">Enter subject to create class</label><br><br>
+        <input type="text" placeholder="Enter subject name" id="subject" name="subject_name"><br><br>
+        <button type="submit">Create class</button>
+    </form>
+</div>
+</body>
+</html>

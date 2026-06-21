@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Current Semester</title>
+    <link rel="stylesheet" href="/static/CSS/interface3.css">
+</head>
+<body>
+    
+    <div class="header">
+        <div class="imagecontainer"><img src="/static/images/logo.jpg" alt="" height="100px"></div>
+        <h1>Welcome to MyAcademics</h1>
+    </div>
+
+    <div class="my_subjects">
+        <h2>Current Semester: {{ semester if semester else "No semester available" }}</h2>
+        <h2>My Subjects</h2>
+        <table border="1">
+            <tr>
+                <th>My Subjects</th>
+                <th>Action</th>
+            </tr>
+            {% if subjects %}
+                {% for subject in subjects %}
+                    <tr>
+                        <td>{{ subject['subject_name'] if subject['subject_name'] else "N/A" }}</td>
+                        <td>
+                            <form action="{{ url_for('delete_subject') }}" method="POST" style="display:inline;">
+                                <input type="hidden" name="semester_no" value="{{ subject['semester_no'] }}">
+                                <input type="hidden" name="subject_name" value="{{ subject['subject_name'] }}">
+                                <button type="submit" onclick="return confirm('Are you sure you want to delete this subject?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2" style="text-align:center;">No subjects added yet.</td>
+                </tr>
+            {% endif %}
+        </table>
+    </div>
+
+    <div class="fetchdata">
+        {% if notes_by_subject %}
+            {% for subject, notes in notes_by_subject.items() %}
+                <h3>{{ subject }}</h3>
+                <table border="1">
+                    <tr>
+                        <th>Notes</th>
+                        <th>View Notes</th>
+                        <th>Delete</th>
+                    </tr>
+                    {% for note in notes %}
+                    <tr>
+                        <td>{{ note['document_name'] }}</td>
+                        <td>
+                            <a href="{{ url_for('download_notes', subject_name=subject, document_name=note['document_name']) }}" download="{{ note['document_name'] }}">Open</a>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('delete_note') }}" method="POST" style="display:inline;">
+                                <input type="hidden" name="subject_name" value="{{ subject }}">
+                                <input type="hidden" name="document_name" value="{{ note['document_name'] }}">
+                                <button type="submit" onclick="return confirm('Are you sure you want to delete this note?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% endfor %}
+        {% else %}
+            <p>No notes uploaded yet.</p>
+        {% endif %}
+    
+        <a href="{{ url_for('interface1') }}">
+            <button>Back to Dashboard</button>
+        </a>
+    </div>
+
+    <div class="add_subject">
+        <h2>Add Subject</h2>
+        <form method="post">
+            <label for="subject">Enter Subject Name</label><br>
+            <input type="text" placeholder="Enter subject name" id="subject" name="subject_name" required>
+            <button type="submit">Add Subject</button>
+        </form>
+    </div>
+
+    <div class="upload">
+        <h2>Upload Notes</h2>
+        <form action="/upload_notes" method="post" enctype="multipart/form-data">
+            <label for="subject">Enter Subject Name</label><br>
+            <input type="text" placeholder="Enter subject name" id="subject" name="subject_name" required><br>
+            <input type="file" name="notes" accept=".pdf,.png,.jpg,.jpeg" required><br>
+            <button type="submit">Upload</button>
+        </form>
+    
+    </div>
+</body>
+</html>
